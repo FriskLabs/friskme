@@ -57,7 +57,7 @@ export class SensitiveCollector {
       this.chars += seg.text.length
       if (this.opts.rules) {
         // The same file read twice is detected once; each occurrence still counts.
-        const h = createHash('sha1').update(seg.text).digest('base64')
+        const h = createHash('sha256').update(seg.text).digest('base64')
         let found = this.seenText.get(h)
         if (!found) {
           found = detectInText(seg.text)
